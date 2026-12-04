@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ℰ𝓉𝒽𝒶𝓃 ℒ𝒶𝓂</title>
+    <title>Ethan Lam</title>
+    <meta name="description" content="Ethan Lam is a textiles and print designer. Previously, they worked with Urban Outfitters, Grace Gui, and rag & bone.">
+    <meta property="og:title" content="Ethan Lam">
+    <meta property="og:description" content="Ethan Lam is a textiles and print designer. Previously, they worked with Urban Outfitters, Grace Gui, and rag & bone.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ethanlam.online/">
+    <meta property="og:image" content="https://ethanlam.online/assets/og-image.png">
     <link rel="icon" href="assets/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +17,9 @@
     <style>
         :root{
             --accent:rgb(120, 212, 212);
+            --accent-2:pink;
             --border-thickness:0px;
+            --border-thickness-x:var(--border-thickness);
             --border-gap:0px;
             --nav-height:0px;
             overscroll-behavior: none;
@@ -22,7 +30,10 @@
         }
 
         body{
-            padding:calc(10px + var(--border-thickness));
+            padding-top:calc(10px + var(--border-thickness));
+            padding-bottom:calc(10px + var(--border-thickness));
+            padding-left:calc(10px + var(--border-thickness-x));
+            padding-right:calc(10px + var(--border-thickness-x));
             margin:0;
             font-size:0.8em;
             font-family: "Kosugi", sans-serif;
@@ -169,6 +180,10 @@
             cursor:pointer;
         }
 
+        .email-mobile{
+            display:none;
+        }
+
         .email:hover{
             color:var(--accent);
         }
@@ -176,14 +191,20 @@
         .nav{
             position:fixed;
             top:var(--border-thickness);
-            left:var(--border-thickness);
-            right:var(--border-thickness);
+            left:var(--border-thickness-x);
+            right:var(--border-thickness-x);
             display:flex;
             flex-direction:row;
             background-color:white;
             justify-content:space-between;
             padding:10px;
-            z-index:99; 
+            z-index:99;
+        }
+
+        .nav-info{
+            display:flex;
+            flex-direction:row;
+            gap:20px;
         }
 
         .about{
@@ -204,14 +225,21 @@
             gap:5px;
         }
 
-        .project-details-wrapper{
+        .project-info-wrapper{
             display:grid;
-            grid-template-columns:20vw 10vw 1fr;
+            grid-template-columns:20vw 1fr;
             gap:20px;
             width:100%;
         }
 
+        .project-details{
+            display:grid;
+            grid-template-columns:10vw 1fr;
+            gap:20px;
+        }
+
         .project-name{
+            text-transform:uppercase;
         }
 
         .project-date{
@@ -226,6 +254,10 @@
             content:" )";
         }
 
+        .date-break{
+            display:none;
+        }
+
         .project-text{
         }
 
@@ -235,8 +267,8 @@
             overflow-x:scroll;
             gap:10px;
             height:fit-content;
-            width:calc(100% + (2 * (10px + var(--border-thickness))));
-            margin-left:calc(-1 * (10px + var(--border-thickness)));
+            width:calc(100% + (2 * (10px + var(--border-thickness-x))));
+            margin-left:calc(-1 * (10px + var(--border-thickness-x)));
             scrollbar-width:none;
             -ms-overflow-style:none;
         }
@@ -257,7 +289,7 @@
         }
 
         .image-container:first-child{
-            padding-left:calc(10px + var(--border-thickness));
+            padding-left:calc(10px + var(--border-thickness-x));
         }
 
         .image-container img{
@@ -266,14 +298,15 @@
             object-fit:cover;
             flex-shrink:0;
             cursor:zoom-in;
-            -webkit-user-drag:none;
-            user-drag:none;
         }
 
         .lightbox{
             display:none;
             position:fixed;
-            inset:var(--border-thickness);
+            top:var(--border-thickness);
+            bottom:var(--border-thickness);
+            left:var(--border-thickness-x);
+            right:var(--border-thickness-x);
             background-color:white;
             z-index:500;
             flex-direction:column;
@@ -295,7 +328,7 @@
         }
 
         .lightbox-close:hover{
-            color:var(--accent);
+            color:var(--accent-2);
         }
 
         .lightbox-arrow{
@@ -307,7 +340,7 @@
         }
 
         .lightbox-arrow:hover{
-            color:var(--accent);
+            color:var(--accent-2);
         }
 
         .lightbox-prev{ left:20px; }
@@ -347,28 +380,85 @@
             position:sticky;
             top:calc(var(--border-thickness) + var(--nav-height));
         }
+
+        @media (max-width:768px){
+            :root{
+                --border-thickness-x:0px;
+            }
+
+            .site-border-left,
+            .site-border-right,
+            .site-border-corner{
+                display:none;
+            }
+
+            .site-border-top,
+            .site-border-bottom{
+                left:0;
+                right:0;
+            }
+
+            .lightbox-arrow{
+                top:auto;
+                bottom:20px;
+                transform:none;
+            }
+
+            .lightbox-prev{ left:50%; transform:translateX(calc(-100% - 10px)); }
+            .lightbox-next{ right:50%; transform:translateX(calc(100% + 10px)); }
+
+            .email-full{
+                display:none;
+            }
+
+            .email-mobile{
+                display:inline;
+            }
+
+            .project-info-wrapper{
+                display:flex;
+                flex-direction:column;
+            }
+
+            .project-details{
+                width:var(--nav-info-width);
+                margin-left:auto;
+            }
+
+            .image-container img{
+                height:240px;
+            }
+
+            .date-break{
+                display:inline;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="nav">
         <div style="display:flex; flex-direction:row; gap:20px;">
-            <h1>ℰ𝓉𝒽𝒶𝓃 ℒ𝒶𝓂</h1>
+            <h1 aria-label="Ethan Lam">ℰ𝓉𝒽𝒶𝓃 ℒ𝒶𝓂</h1>
         </div>
-        <div style="display:flex; flex-direction:row; gap:20px;">
-            <p class="email">ethanlamonline@gmail.com</p>
-            <a href="https://www.linkedin.com/in/ethanalam/" target="_blank">LinkedIn ↗</a>
+        <div class="nav-info">
+            <a href="https://www.instagram.com/ethanlamonline/" target="_blank">Instagram</a>
+            <a href="https://www.tumblr.com/ethanlamonline/" target="_blank">Tumblr</a>
+            <a href="https://www.linkedin.com/in/ethanalam/" target="_blank">LinkedIn</a>
+            <p class="email"><span class="email-full">ethanlamonline@gmail.com</span><span class="email-mobile">Email</span></p>
         </div>
     </div>
     <div class="about">
-        <p>is a designer based in Brooklyn raised in Sài Gòn, Vietnam. They graduated from the <a href="">Rhode Island School of Design</a> with a BFA in Textile Design and Drawing.<br><br>They currently work as the Associate Production Graphic Designer at <a href="">Centric Brands</a> for Under Armour Juniors and as a couture studio knitwear assistant at <a href="">Grace Gui</a>.They previously worked at <a href="">Urban Outfitters</a> in the Womenswear department and <a href="">rag & bone</a> in the print/pattern department.</p>
+        <p>is a designer based in Brooklyn raised in Sài Gòn, Vietnam. They graduated from the <a href="https://risd.edu" target="_blank">Rhode Island School of Design</a> with a BFA in Textile Design and Drawing.<br><br>They currently work as the Associate Production Graphic Designer at <a href="https://www.centricbrands.com/" target="_blank">Centric Brands</a> for Under Armour Juniors and as a couture studio knitwear assistant at <a href="https://gracegui.com/" target="_blank">Grace Gui</a>.They previously worked at <a href="https://www.urbanoutfitters.com/" target="_blank">Urban Outfitters</a> in the Womenswear department and <a href="https://www.rag-bone.com/" target="_blank">rag & bone</a> in the print/pattern department.<br><br><span style="color:var(--accent);">* Full portfolio available upon request.</span></p>
     </div>
     <div class="divider"></div>
     <div class="projects-wrapper">
         <div class="project-container">
-            <div class="project-details-wrapper">
+            <div class="project-info-wrapper">
                 <h1 class="project-name">★ GRACE GUI</h1>
-                <p class="project-date">2025–Current</p>
-                <p class="project-text">Assisted knitting, dying, and patterning GRACE GUI RESORT25 & SS2026 as In-studio Knitwear Design Intern</p>
+                <div class="project-details">
+                    <p class="project-date">2025–<br class="date-break">Now</p>
+                    <p class="project-text">Assisted knitting, dyeing, and patterning GRACE GUI RESORT25 & SS2026 as In-studio Knitwear Design Intern</p>
+                </div>
             </div>
             <div class="images-wrapper">
                 <div class="image-container">
@@ -398,10 +488,12 @@
             </div>
         </div>
         <div class="project-container">
-            <div class="project-details-wrapper">
-                <h1 class="project-name">★ THESIS</h1>
-                <p class="project-date">2025</p>
-                <p class="project-text">Assisted knitting, dying, and patterning GRACE GUI RESORT25 & SS2026 as In-studio Knitwear Design Intern</p>
+            <div class="project-info-wrapper">
+                <h1 class="project-name">★ RISD Textiles Senior Collection</h1>
+                <div class="project-details">
+                    <p class="project-date">2026</p>
+                    <p class="project-text">Machine & Hand Knit Princess Gowns made of various natural fibers and monofilament.</p>
+                </div>
             </div>
             <div class="images-wrapper">
                 <div class="image-container">
@@ -431,25 +523,44 @@
             </div>
         </div>
         <div class="project-container">
-            <div class="project-details-wrapper">
+            <div class="project-info-wrapper">
                 <h1 class="project-name">★ RAG & BONE</h1>
-                <p class="project-date">Summer 2026</p>
-                <p class="project-text">Original artwork created and tech-packed for rag & bone as Print/Pattern Design Intern</p>
+                <div class="project-details">
+                    <p class="project-date">2025</p>
+                    <p class="project-text">Original artwork created and tech-packed for rag & bone SS26 and FW26 as Print/Pattern Design Intern.</p>
+                </div>
             </div>
             <div class="images-wrapper">
                 <div class="image-container">
-                    <img src="assets/projects/rag-bone/b9c78ed5-a57c-4c5f-9ba0-4e8a2a66c69f.webp">
-                    <p>Hello</p>
+                    <img src="assets/projects/rag-bone/1.webp">
                 </div>
                 <div class="image-container">
-                    <img src="assets/projects/rag-bone/379c077e-bbfb-4b46-a7a0-8f95c82355b6.webp">
-                    <p>Hello</p>
+                    <img src="assets/projects/rag-bone/2.webp">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/rag-bone/3.webp">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/rag-bone/4.jpg">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/rag-bone/5.webp">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/rag-bone/6.webp">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/rag-bone/7.jpg">
                 </div>
             </div>
         </div>
         <div class="project-container">
-            <div class="project-details-wrapper">
-                <h1 class="project-name">★ TUCK AND SLIP</h1>
+            <div class="project-info-wrapper">
+                <h1 class="project-name">★ Double-bed Knit Collection</h1>
+                <div class="project-details">
+                    <p class="project-date">2025</p>
+                    <p class="project-text">Machine Knit cotton,mohair,and metallic rayon sleep sets.</p>
+                </div>
             </div>
             <div class="images-wrapper">
                 <div class="image-container">
@@ -467,25 +578,35 @@
             </div>
         </div>
         <div class="project-container">
-            <div class="project-details-wrapper">
-                <h1 class="project-name">★ VARSITY JERSEY KNIT</h1>
+            <div class="project-info-wrapper">
+                <h1 class="project-name">★ Jersey Collection</h1>
+                <div class="project-details">
+                    <p class="project-date">2024</p>
+                    <p class="project-text">Machine Knit cotton and linen outfits inspired by vintage sportswear.</p>
+                </div>
             </div>
             <div class="images-wrapper">
                 <div class="image-container">
                     <img src="assets/projects/varsity-jersey-knit/1.PNG">
                 </div>
                 <div class="image-container">
-                    <img src="assets/projects/varsity-jersey-knit/2.PNG">
+                    <img src="assets/projects/varsity-jersey-knit/2.jpg">
                 </div>
                 <div class="image-container">
                     <img src="assets/projects/varsity-jersey-knit/3.JPG">
                 </div>
+                <div class="image-container">
+                    <img src="assets/projects/varsity-jersey-knit/4.png">
+                </div>
             </div>
         </div>
         <div class="project-container">
-            <div class="project-details-wrapper">
-                <h1 class="project-name">★ URBAN OUTFITTERS INTERN PRINT PROJECT</h1>
-                <p class="project-date">Fall 2026</p>
+            <div class="project-info-wrapper">
+                <h1 class="project-name">★ URBAN OUTFITTERS PRINT PROJECT</h1>
+                <div class="project-details">
+                    <p class="project-date">2026</p>
+                    <p class="project-text">BDG Print Proposal for FW27 inspired by layering and trompe l'oeil lace.</p>
+                </div>
             </div>
             <div class="images-wrapper">
                 <div class="image-container">
@@ -509,7 +630,7 @@
             </div>
         </div>
     </div>
-    <p style="text-align:right">Last updated December 4, 2026</p>
+    <p style="text-align:right; color:var(--accent)">Last updated December 4, 2026</p>
     <div class="site-border" aria-hidden="true">
         <div class="site-border-top"></div>
         <div class="site-border-bottom"></div>
@@ -521,7 +642,7 @@
         <div class="site-border-corner bottom-right"></div>
     </div>
     <div class="lightbox">
-        <div class="lightbox-close">Close</div>
+        <div class="lightbox-close">[× Close]</div>
         <div class="lightbox-arrow lightbox-prev">←</div>
         <div class="lightbox-arrow lightbox-next">→</div>
         <div class="lightbox-image-wrap">
@@ -652,14 +773,23 @@
 
         onRefresh(updateNavHeight);
 
+        function updateNavInfoWidth(){
+            var navInfo = document.querySelector('.nav-info');
+            if(!navInfo) return;
+            document.documentElement.style.setProperty('--nav-info-width', navInfo.getBoundingClientRect().width + 'px');
+        }
+
+        onRefresh(updateNavInfoWidth);
+
         var email = document.querySelector('.email');
         if(email){
-            var originalEmailText = email.textContent;
+            var originalEmailHTML = email.innerHTML;
+            var originalEmailText = email.querySelector('.email-full').textContent;
             email.addEventListener('click', function(){
                 navigator.clipboard.writeText(originalEmailText).then(function(){
-                    email.textContent = 'Copied!';
+                    email.textContent = 'Copied (˶˃ ᵕ ˂˶) .ᐟ.ᐟ';
                     setTimeout(function(){
-                        email.textContent = originalEmailText;
+                        email.innerHTML = originalEmailHTML;
                     }, 1200);
                 });
             });
