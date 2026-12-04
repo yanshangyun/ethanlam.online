@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ℰ𝓉𝒽𝒶𝓃 ℒ𝒶𝓂</title>
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --accent:rgb(120, 212, 212);
+            --border-thickness:0px;
+            --border-gap:0px;
+            --nav-height:0px;
+            overscroll-behavior: none;
+        }
+
+        *{
+            box-sizing:border-box;
+        }
+
+        body{
+            padding:calc(10px + var(--border-thickness));
+            margin:0;
+            font-size:0.8em;
+            font-family: "Kosugi", sans-serif;
+            overflow-x:hidden;
+        }
+
+        .site-border{
+            position:fixed;
+            inset:0;
+            pointer-events:none;
+            z-index:9999;
+            color:var(--accent);
+        }
+
+        body.lightbox-open{
+            overflow:hidden;
+        }
+
+        body.lightbox-open .site-border{
+            color:pink;
+        }
+
+        body.lightbox-open .border-line{
+            background-color:pink;
+        }
+
+        .site-border-top,
+        .site-border-bottom{
+            position:absolute;
+            left:var(--border-thickness);
+            right:var(--border-thickness);
+            height:var(--border-thickness);
+            display:flex;
+            flex-direction:column;
+            gap:var(--border-gap);
+            overflow:hidden;
+            background-color:white;
+        }
+
+        .site-border-top{ top:0; }
+        .site-border-bottom{ bottom:0; }
+
+        .site-border-left,
+        .site-border-right{
+            position:absolute;
+            top:var(--border-thickness);
+            bottom:var(--border-thickness);
+            width:var(--border-thickness);
+            display:flex;
+            flex-direction:row;
+            gap:var(--border-gap);
+            overflow:hidden;
+            background-color:white;
+        }
+
+        .site-border-left{ left:0; }
+        .site-border-right{ right:0; }
+
+        .site-border-corner{
+            position:absolute;
+            width:var(--border-thickness);
+            height:var(--border-thickness);
+            background-color:white;
+        }
+
+        .site-border-corner.top-left{ top:0; left:0; }
+        .site-border-corner.top-right{ top:0; right:0; }
+        .site-border-corner.bottom-left{ bottom:0; left:0; }
+        .site-border-corner.bottom-right{ bottom:0; right:0; }
+
+        .border-row{
+            flex:1 1 0;
+            white-space:nowrap;
+            overflow:hidden;
+            line-height:1;
+        }
+
+        .border-strip{
+            flex:1 1 0;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .border-line{
+            background-color:var(--accent);
+        }
+
+        .border-strip .border-row{
+            position:absolute;
+            top:0;
+            left:100%;
+            transform-origin:top left;
+            transform:rotate(90deg);
+        }
+
+        .site-border-top{
+            transform:scaleY(-1);
+        }
+
+        .site-border-left .border-strip:nth-child(3) .border-row,
+        .site-border-right .border-strip:nth-child(3) .border-row{
+            top:100%;
+            left:0;
+            transform-origin:top left;
+            transform:rotate(-90deg);
+        }
+
+        .site-border-left{
+            transform:scaleX(-1);
+        }
+
+        ::selection{
+            background-color:var(--accent);
+            color:black;
+        }
+
+        h1{
+            font-weight:normal;
+            font-size:1em;
+            margin:0;
+            padding:0;
+        }
+
+        p{
+            margin:0;
+            padding:0;
+            line-height:1.2em;
+        }
+
+        a{
+            color:black;
+            text-decoration:none;
+        }
+
+        a:hover{
+            color:var(--accent);
+        }
+
+        p a{
+            text-decoration:underline;
+        }
+
+        .email{
+            cursor:pointer;
+        }
+
+        .email:hover{
+            color:var(--accent);
+        }
+
+        .nav{
+            position:fixed;
+            top:var(--border-thickness);
+            left:var(--border-thickness);
+            right:var(--border-thickness);
+            display:flex;
+            flex-direction:row;
+            background-color:white;
+            justify-content:space-between;
+            padding:10px;
+            z-index:99; 
+        }
+
+        .about{
+            margin-top:40px;
+            width:400px;
+        }
+        
+        .projects-wrapper{
+            margin:50px 0 50px 0;
+            display:flex;
+            flex-direction:column;
+            gap:50px;
+        }
+
+        .project-container{
+            display:flex;
+            flex-direction:column;
+            gap:5px;
+        }
+
+        .project-details-wrapper{
+            display:grid;
+            grid-template-columns:20vw 10vw 1fr;
+            gap:20px;
+            width:100%;
+        }
+
+        .project-name{
+        }
+
+        .project-date{
+            white-space:nowrap;
+        }
+
+        .project-date::before{
+            content:"( ";
+        }
+
+        .project-date::after{
+            content:" )";
+        }
+
+        .project-text{
+        }
+
+        .images-wrapper{
+            display:flex;
+            flex-direction:row;
+            overflow-x:scroll;
+            gap:10px;
+            height:fit-content;
+            width:calc(100% + (2 * (10px + var(--border-thickness))));
+            margin-left:calc(-1 * (10px + var(--border-thickness)));
+            scrollbar-width:none;
+            -ms-overflow-style:none;
+        }
+
+        .images-wrapper::-webkit-scrollbar{
+            display:none;
+        }
+
+        .image-container{
+            display:flex;
+            flex-direction:column;
+            align-items:flex-start;
+            gap:10px;
+            flex-shrink:0;
+            height:fit-content;
+            cursor:zoom-in;
+            user-select:none;
+        }
+
+        .image-container:first-child{
+            padding-left:calc(10px + var(--border-thickness));
+        }
+
+        .image-container img{
+            height:480px;
+            width:auto;
+            object-fit:cover;
+            flex-shrink:0;
+            cursor:zoom-in;
+            -webkit-user-drag:none;
+            user-drag:none;
+        }
+
+        .lightbox{
+            display:none;
+            position:fixed;
+            inset:var(--border-thickness);
+            background-color:white;
+            z-index:500;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            gap:10px;
+            padding:40px;
+        }
+
+        .lightbox.open{
+            display:flex;
+        }
+
+        .lightbox-close{
+            position:absolute;
+            top:20px;
+            left:20px;
+            cursor:pointer;
+        }
+
+        .lightbox-close:hover{
+            color:var(--accent);
+        }
+
+        .lightbox-arrow{
+            position:absolute;
+            top:50%;
+            transform:translateY(-50%);
+            cursor:pointer;
+            font-size:1.5em;
+        }
+
+        .lightbox-arrow:hover{
+            color:var(--accent);
+        }
+
+        .lightbox-prev{ left:20px; }
+        .lightbox-next{ right:20px; }
+
+        .lightbox-image-wrap{
+            flex:1 1 0;
+            min-height:0;
+            width:100%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+
+        .lightbox-image-wrap img{
+            max-width:100%;
+            max-height:100%;
+            width:auto;
+            height:auto;
+            object-fit:contain;
+        }
+
+        .lightbox-caption{
+            flex:0 0 auto;
+        }
+
+        .caption{
+            font-family:'Times New Roman', Times, serif;
+            font-style:italic;
+        }
+
+        .divider{
+            width:100%;
+            height:1px;
+            background-color:var(--accent);
+            margin-top:10px;
+            position:sticky;
+            top:calc(var(--border-thickness) + var(--nav-height));
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <div style="display:flex; flex-direction:row; gap:20px;">
+            <h1>ℰ𝓉𝒽𝒶𝓃 ℒ𝒶𝓂</h1>
+        </div>
+        <div style="display:flex; flex-direction:row; gap:20px;">
+            <p class="email">ethanlamonline@gmail.com</p>
+            <a href="https://www.linkedin.com/in/ethanalam/" target="_blank">LinkedIn ↗</a>
+        </div>
+    </div>
+    <div class="about">
+        <p>is a designer based in Brooklyn raised in Sài Gòn, Vietnam. They graduated from the <a href="">Rhode Island School of Design</a> with a BFA in Textile Design and Drawing.<br><br>They currently work as the Associate Production Graphic Designer at <a href="">Centric Brands</a> for Under Armour Juniors and as a couture studio knitwear assistant at <a href="">Grace Gui</a>.They previously worked at <a href="">Urban Outfitters</a> in the Womenswear department and <a href="">rag & bone</a> in the print/pattern department.</p>
+    </div>
+    <div class="divider"></div>
+    <div class="projects-wrapper">
+        <div class="project-container">
+            <div class="project-details-wrapper">
+                <h1 class="project-name">★ GRACE GUI</h1>
+                <p class="project-date">2025–Current</p>
+                <p class="project-text">Assisted knitting, dying, and patterning GRACE GUI RESORT25 & SS2026 as In-studio Knitwear Design Intern</p>
+            </div>
+            <div class="images-wrapper">
+                <div class="image-container">
+                    <img src="assets/projects/grace-gui/1_1.avif">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/grace-gui/1_2.avif">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/grace-gui/2_1.jpg">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/grace-gui/2_2.avif">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/grace-gui/3_1.avif">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/grace-gui/3_2.avif">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/grace-gui/4_1.avif">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/grace-gui/4_2.avif">
+                </div>
+            </div>
+        </div>
+        <div class="project-container">
+            <div class="project-details-wrapper">
+                <h1 class="project-name">★ THESIS</h1>
+                <p class="project-date">2025</p>
+                <p class="project-text">Assisted knitting, dying, and patterning GRACE GUI RESORT25 & SS2026 as In-studio Knitwear Design Intern</p>
+            </div>
+            <div class="images-wrapper">
+                <div class="image-container">
+                    <img src="assets/projects/thesis/1.JPEG">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/thesis/2.JPEG">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/thesis/3.JPEG">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/thesis/4.JPEG">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/thesis/5.jpg">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/thesis/6.JPG">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/thesis/7.JPG">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/thesis/8.JPG">
+                </div>
+            </div>
+        </div>
+        <div class="project-container">
+            <div class="project-details-wrapper">
+                <h1 class="project-name">★ RAG & BONE</h1>
+                <p class="project-date">Summer 2026</p>
+                <p class="project-text">Original artwork created and tech-packed for rag & bone as Print/Pattern Design Intern</p>
+            </div>
+            <div class="images-wrapper">
+                <div class="image-container">
+                    <img src="assets/projects/rag-bone/b9c78ed5-a57c-4c5f-9ba0-4e8a2a66c69f.webp">
+                    <p>Hello</p>
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/rag-bone/379c077e-bbfb-4b46-a7a0-8f95c82355b6.webp">
+                    <p>Hello</p>
+                </div>
+            </div>
+        </div>
+        <div class="project-container">
+            <div class="project-details-wrapper">
+                <h1 class="project-name">★ TUCK AND SLIP</h1>
+            </div>
+            <div class="images-wrapper">
+                <div class="image-container">
+                    <img src="assets/projects/tuck-and-slip/1.jpg">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/tuck-and-slip/2.jpg">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/tuck-and-slip/3.jpg">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/tuck-and-slip/4.jpg">
+                </div>
+            </div>
+        </div>
+        <div class="project-container">
+            <div class="project-details-wrapper">
+                <h1 class="project-name">★ VARSITY JERSEY KNIT</h1>
+            </div>
+            <div class="images-wrapper">
+                <div class="image-container">
+                    <img src="assets/projects/varsity-jersey-knit/1.PNG">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/varsity-jersey-knit/2.PNG">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/varsity-jersey-knit/3.JPG">
+                </div>
+            </div>
+        </div>
+        <div class="project-container">
+            <div class="project-details-wrapper">
+                <h1 class="project-name">★ URBAN OUTFITTERS INTERN PRINT PROJECT</h1>
+                <p class="project-date">Fall 2026</p>
+            </div>
+            <div class="images-wrapper">
+                <div class="image-container">
+                    <img src="assets/projects/urban/print-project/1.png">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/urban/print-project/2.png">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/urban/print-project/3.png">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/urban/print-project/5.png">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/urban/print-project/6.png">
+                </div>
+                <div class="image-container">
+                    <img src="assets/projects/urban/print-project/7.png">
+                </div>
+            </div>
+        </div>
+    </div>
+    <p style="text-align:right">Last updated December 4, 2026</p>
+    <div class="site-border" aria-hidden="true">
+        <div class="site-border-top"></div>
+        <div class="site-border-bottom"></div>
+        <div class="site-border-left"></div>
+        <div class="site-border-right"></div>
+        <div class="site-border-corner top-left"></div>
+        <div class="site-border-corner top-right"></div>
+        <div class="site-border-corner bottom-left"></div>
+        <div class="site-border-corner bottom-right"></div>
+    </div>
+    <div class="lightbox">
+        <div class="lightbox-close">Close</div>
+        <div class="lightbox-arrow lightbox-prev">←</div>
+        <div class="lightbox-arrow lightbox-next">→</div>
+        <div class="lightbox-image-wrap">
+            <img>
+        </div>
+        <p class="lightbox-caption"></p>
+    </div>
+    <script>
+        function onResize(callback){
+            var frame;
+            window.addEventListener('resize', function(){
+                cancelAnimationFrame(frame);
+                frame = requestAnimationFrame(callback);
+            });
+        }
+
+        function onRefresh(callback){
+            callback();
+            if(document.fonts && document.fonts.ready){
+                document.fonts.ready.then(callback);
+            }
+            onResize(callback);
+        }
+
+        var LINE_THICKNESS = 1;
+            var BAND_GAP = 4;
+            var FLOWER_UNIT = '°❀⋆.*:･';
+            var LACE = '⌣';
+
+            function measureBox(text){
+                var probe = document.createElement('span');
+                probe.textContent = text;
+                probe.style.position = 'absolute';
+                probe.style.visibility = 'hidden';
+                probe.style.whiteSpace = 'pre';
+                probe.style.lineHeight = '1';
+                document.body.appendChild(probe);
+                var rect = probe.getBoundingClientRect();
+                probe.remove();
+                return { width: rect.width, height: rect.height };
+            }
+
+            function repeatToLength(pattern, patternWidth, targetLength){
+                var count = Math.max(1, Math.ceil(targetLength / patternWidth));
+                return pattern.repeat(count);
+            }
+
+            function getTextBands(){
+                var flowerBox = measureBox(FLOWER_UNIT);
+                var waveCharBox = measureBox(LACE);
+                var wavePerFlower = Math.max(1, Math.round(flowerBox.width / waveCharBox.width));
+                var waveUnit = LACE.repeat(wavePerFlower);
+
+                return [
+                    { pattern: FLOWER_UNIT, box: flowerBox },
+                    { pattern: waveUnit, box: measureBox(waveUnit) }
+                ];
+            }
+
+            function appendLine(parent){
+                var line = document.createElement('div');
+                line.className = 'border-line';
+                line.style.flex = '0 0 ' + LINE_THICKNESS + 'px';
+                parent.appendChild(line);
+            }
+
+            function appendRow(parent, band, availableLength){
+                var row = document.createElement('div');
+                row.className = 'border-row';
+                row.style.flex = '0 0 ' + band.box.height + 'px';
+                row.textContent = repeatToLength(band.pattern, band.box.width, availableLength);
+                parent.appendChild(row);
+            }
+
+            function appendStrip(parent, band, availableLength){
+                var strip = document.createElement('div');
+                strip.className = 'border-strip';
+                strip.style.flex = '0 0 ' + band.box.height + 'px';
+                appendRow(strip, band, availableLength);
+                parent.appendChild(strip);
+            }
+
+            function fillEdge(edge, textBands, availableLength, appendBand){
+                edge.innerHTML = '';
+                appendLine(edge);
+                textBands.forEach(function(band){
+                    appendBand(edge, band, availableLength);
+                });
+            }
+
+            function buildBorder(){
+                var container = document.querySelector('.site-border');
+                if(!container) return;
+
+                var textBands = getTextBands();
+                var bandCount = 1 + textBands.length;
+                var totalGap = BAND_GAP * (bandCount - 1);
+                var thickness = LINE_THICKNESS + totalGap + textBands.reduce(function(sum, band){
+                    return sum + band.box.height;
+                }, 0);
+                document.documentElement.style.setProperty('--border-thickness', thickness + 'px');
+                document.documentElement.style.setProperty('--border-gap', BAND_GAP + 'px');
+
+                var top = container.querySelector('.site-border-top');
+                var bottom = container.querySelector('.site-border-bottom');
+                var left = container.querySelector('.site-border-left');
+                var right = container.querySelector('.site-border-right');
+
+                var availableWidth = top.clientWidth;
+                var availableHeight = left.clientHeight;
+
+                [top, bottom].forEach(function(edge){
+                    fillEdge(edge, textBands, availableWidth, appendRow);
+                });
+
+                [left, right].forEach(function(edge){
+                    fillEdge(edge, textBands, availableHeight, appendStrip);
+                });
+            }
+
+        onRefresh(buildBorder);
+
+        function updateNavHeight(){
+            var nav = document.querySelector('.nav');
+            if(!nav) return;
+            document.documentElement.style.setProperty('--nav-height', nav.getBoundingClientRect().height + 'px');
+        }
+
+        onRefresh(updateNavHeight);
+
+        var email = document.querySelector('.email');
+        if(email){
+            var originalEmailText = email.textContent;
+            email.addEventListener('click', function(){
+                navigator.clipboard.writeText(originalEmailText).then(function(){
+                    email.textContent = 'Copied!';
+                    setTimeout(function(){
+                        email.textContent = originalEmailText;
+                    }, 1200);
+                });
+            });
+        }
+
+        var lightbox = document.querySelector('.lightbox');
+        var lightboxImg = lightbox.querySelector('.lightbox-image-wrap img');
+        var lightboxCaption = lightbox.querySelector('.lightbox-caption');
+        var lightboxClose = lightbox.querySelector('.lightbox-close');
+        var lightboxPrev = lightbox.querySelector('.lightbox-prev');
+        var lightboxNext = lightbox.querySelector('.lightbox-next');
+        var galleryImages = [];
+        var galleryIndex = 0;
+
+        function getCaptionText(img){
+            var caption = img.closest('.image-container').querySelector('p');
+            return caption ? caption.textContent : '';
+        }
+
+        function showImage(index){
+            galleryIndex = (index + galleryImages.length) % galleryImages.length;
+            var img = galleryImages[galleryIndex];
+            lightboxImg.src = img.src;
+            lightboxCaption.textContent = getCaptionText(img);
+        }
+
+        function openLightbox(img){
+            var wrapper = img.closest('.images-wrapper');
+            galleryImages = Array.prototype.slice.call(wrapper.querySelectorAll('.image-container img'));
+            showImage(galleryImages.indexOf(img));
+            lightbox.classList.add('open');
+            document.body.classList.add('lightbox-open');
+        }
+
+        function closeLightbox(){
+            lightbox.classList.remove('open');
+            document.body.classList.remove('lightbox-open');
+        }
+
+        document.querySelectorAll('.image-container').forEach(function(container){
+            container.addEventListener('click', function(){
+                openLightbox(container.querySelector('img'));
+            });
+            container.querySelectorAll('img').forEach(function(img){
+                img.draggable = false;
+            });
+        });
+
+        lightbox.addEventListener('click', closeLightbox);
+        lightboxClose.addEventListener('click', function(e){ e.stopPropagation(); closeLightbox(); });
+        lightboxImg.addEventListener('click', function(e){ e.stopPropagation(); });
+        lightboxCaption.addEventListener('click', function(e){ e.stopPropagation(); });
+        lightboxPrev.addEventListener('click', function(e){ e.stopPropagation(); showImage(galleryIndex - 1); });
+        lightboxNext.addEventListener('click', function(e){ e.stopPropagation(); showImage(galleryIndex + 1); });
+
+        document.addEventListener('keydown', function(e){
+            if(!lightbox.classList.contains('open')) return;
+            if(e.key === 'Escape') closeLightbox();
+            if(e.key === 'ArrowRight') showImage(galleryIndex + 1);
+            if(e.key === 'ArrowLeft') showImage(galleryIndex - 1);
+        });
+    </script>
+</body>
+</html>
